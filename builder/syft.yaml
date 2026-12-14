@@ -1,10 +1,21 @@
 select-catalogers:
   - "+sbom-cataloger"
+  - "-binary"
+  - "-github-actions-usage-cataloger"
+  - "-github-action-workflow-usage-cataloger"
 
 format:
   cyclonedx-json:
     pretty: true
 
 package:
-  search-indexed-archives: true
-  search-unindexed-archives: true
+  # search within archives that do not contain a file index to search against (tar, tar.gz, tar.bz2, etc)
+  # note: for now this only applies to the java package cataloger
+  search-unindexed-archives: false
+  # search within archives that do contain a file index to search against (zip)
+  # note: for now this only applies to the java package cataloger
+  search-indexed-archives: false
+
+linux-kernel:
+  # whether to catalog linux kernel modules found within lib/modules/** directories (env: SYFT_LINUX_KERNEL_CATALOG_MODULES)
+  catalog-modules: false
